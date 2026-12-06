@@ -1,0 +1,68 @@
+{
+  "name": "visimer-vscode",
+  "displayName": "Visimer — Visual Mermaid Editor",
+  "description": "Edit Mermaid diagrams visually: WYSIWYG canvas + Mermaid source side by side, powered by Visimer.",
+  "version": "0.1.6",
+  "publisher": "visimer-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "mermaid",
+    "diagram",
+    "visual editor",
+    "wysiwyg"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "visimer.editor",
+        "displayName": "Visimer Diagram Editor",
+        "selector": [
+          { "filenamePattern": "*.mmd" },
+          { "filenamePattern": "*.mermaid" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "visimer.openEditor",
+        "title": "Visimer: Open Visual Editor",
+        "enablement": "resourceExtname =~ /\\.(mmd|mermaid)$/"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@visimer/core": "^1.2.0",
+    "@visimer/dom": "^1.2.0",
+    "@visimer/codemirror": "^1.2.0",
+    "@codemirror/view": "^6.34.1",
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/commands": "^6.6.1",
+    "@codemirror/language": "^6.10.3",
+    "@lezer/highlight": "^1.2.1",
+    "mermaid": "^11.16.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,96 @@
+/* visimer dark/light chrome: two explicit palettes, toggled by body class.
+   The class is set by the extension host on open and on VSCode theme change.
+   Mermaid diagram colors are a separate theme and never switch. */
+:root {
+  --mw-accent: #6366f1;
+  --mw-editor-bg: #ffffff;
+  --mw-editor-fg: #111827;
+  --mw-chrome-bg: rgba(255, 255, 255, 0.92);
+  --mw-chrome-border: rgba(0, 0, 0, 0.15);
+  --mw-chrome-fg: #1f2937;
+  --mw-chrome-hover: rgba(0, 0, 0, 0.06);
+  --mw-chrome-dim: #6b7280;
+  --mw-selection: rgba(99, 102, 241, 0.25);
+  --mw-line-highlight: rgba(0, 0, 0, 0.045);
+}
+
+body.vscode-dark {
+  --mw-editor-bg: #18181b;
+  --mw-editor-fg: #e4e4e7;
+  --mw-chrome-bg: rgba(24, 24, 27, 0.92);
+  --mw-chrome-border: rgba(128, 128, 128, 0.35);
+  --mw-chrome-fg: #e4e4e7;
+  --mw-chrome-hover: rgba(63, 63, 70, 0.9);
+  --mw-chrome-dim: #9ca3af;
+  --mw-selection: rgba(99, 102, 241, 0.4);
+  --mw-line-highlight: rgba(255, 255, 255, 0.05);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--mw-editor-bg);
+  color: var(--mw-editor-fg);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--mw-chrome-border);
+  flex-wrap: wrap;
+  min-height: 34px;
+}
+#toolbar.disabled { opacity: 0.45; pointer-events: none; }
+#toolbar.disabled .new { opacity: 1; pointer-events: auto; }
+#toolbar button,
+#toolbar select {
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--mw-chrome-border);
+  background: var(--mw-chrome-bg);
+  color: var(--mw-chrome-fg);
+  cursor: pointer;
+}
+#toolbar button:hover { background: var(--mw-chrome-hover); }
+#toolbar button.active { border-color: var(--mw-accent); color: var(--mw-accent); }
+#toolbar button:disabled { opacity: 0.45; cursor: default; }
+#toolbar select { cursor: default; }
+
+#main { flex: 1; display: flex; min-height: 0; }
+#canvas {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--mw-editor-bg);
+}
+#codepanel {
+  width: clamp(280px, 38%, 640px);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--mw-chrome-border);
+}
+.panel-title {
+  padding: 5px 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mw-chrome-dim);
+  border-bottom: 1px solid var(--mw-chrome-border);
+}
+#typebadge {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--mw-accent);
+}
+#codepane { flex: 1; min-height: 0; }
+#codepane .cm-editor { height: 100%; }
