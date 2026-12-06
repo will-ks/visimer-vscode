@@ -20,7 +20,20 @@ Note: This is fully vibe coded.
   blanks the canvas
 - Pan/zoom on the canvas (drag to pan, ctrl/⌘+wheel to zoom, corner zoom controls)
 
-## Install / run
+## Install
+
+Download the latest `.vsix` from [Releases](https://github.com/will-ks/visimer-vscode/releases), then:
+
+```bash
+code --install-extension visimer-vscode-<version>.vsix
+```
+
+or in VSCode: Extensions panel → `···` → **Install from VSIX…**.
+
+New releases are built automatically: bump the version in `package.json`, commit, then
+`git tag v<version> && git push --tags` — CI attaches the packaged vsix to the release.
+
+## Install / run (development)
 
 ```bash
 npm install

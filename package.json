@@ -5,6 +5,10 @@
   "version": "0.1.6",
   "publisher": "visimer-local",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/will-ks/visimer-vscode.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
